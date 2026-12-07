@@ -47,8 +47,11 @@ jobs:
     environment: production
     steps:
       - name: Confirmação e branch
+        # Inputs entram por env, nunca interpolados no script (evita injeção).
+        env:
+          CONFIRM: ${{ inputs.confirm }}
         run: |
-          if [ "${{ inputs.confirm }}" != "PUBLICAR-PRODUCAO" ]; then echo "Confirmação ausente."; exit 1; fi
+          if [ "$CONFIRM" != "PUBLICAR-PRODUCAO" ]; then echo "Confirmação ausente."; exit 1; fi
           if [ "${{ github.ref }}" != "refs/heads/master" ]; then echo "Produção só a partir do master."; exit 1; fi
       - uses: actions/checkout@v4
       - name: Deploy
@@ -64,10 +67,11 @@ jobs:
         if: inputs.action == 'rollback'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VERSION_ID: ${{ inputs.version_id }}
         run: |
-          if [ -z "${{ inputs.version_id }}" ]; then echo "Informe version_id."; exit 1; fi
-          npx --yes wrangler@4 rollback "${{ inputs.version_id }}" --message "rollback run ${GITHUB_RUN_ID}" --yes
-          echo "### Rollback do site para \`${{ inputs.version_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+          if [[ ! "$VERSION_ID" =~ ^[0-9a-f-]{36}$ ]]; then echo "version_id inválido (esperado UUID)."; exit 1; fi
+          npx --yes wrangler@4 rollback "$VERSION_ID" --message "rollback run ${GITHUB_RUN_ID}" --yes
+          echo "### Rollback do site para \`$VERSION_ID\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Conferir rotas no ar
         run: |
           for p in / /en/ /es/ /conduta/policy /conduta/account-deletion; do
