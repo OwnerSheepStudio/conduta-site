@@ -36,7 +36,8 @@
 <div class="wrap">
 
 <h1>Política de Privacidade — Conduta</h1>
-<p class="sub">OwnerSheep Studio · App: <strong>Conduta</strong> (<code>com.ownersheep.conduta</code>) · Última atualização: <strong>11 de outubro de 2026</strong> · <a href="#english">English version below</a></p>
+<p class="sub">OwnerSheep Studio · App: <strong>Conduta</strong> (<code>com.ownersheep.conduta</code>) · <strong>Versão 2026-12</strong> · Última atualização: <strong>6 de dezembro de 2026</strong> · <a href="#english">English version below</a></p>
+<p class="sub">Veja também: <a href="/conduta/terms">Termos de Uso</a> · <a href="/conduta/account-deletion">Exclusão de conta</a></p>
 
 <div class="card">
 <p><strong>Resumo:</strong> Conduta é um jogo multiplayer de dedução social. Tratamos dados de conta e perfil, progresso e atividade no jogo, mensagens de chat de texto, compras, publicidade e dados técnicos de diagnóstico para oferecer e melhorar o jogo. Não vendemos seus dados pessoais.</p>
@@ -44,7 +45,8 @@
 
 <h2>1. Quem somos (Controlador)</h2>
 <p>A OwnerSheep Studio, estúdio independente brasileiro, é a responsável pelo tratamento dos dados descritos nesta política, nos termos da Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
-<p>Contato do encarregado/privacidade: <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a></p>
+<p>Identificação: OWNERSHEEP GAME ESTUDIO LTDA (nome fantasia OwnerSheep Studio), CNPJ 59.460.433/0001-72, Av. Paulista, 1106, sala 01, 16º andar, Bela Vista, São Paulo/SP, CEP 01310-914.</p>
+<p>Encarregado pelo tratamento de dados (DPO): Nikolas Raposo Martins Vieira (sócio). Contato do encarregado/privacidade: <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a></p>
 
 <h2>2. Quais dados coletamos</h2>
 <h3>2.1 Conta e identificação</h3>
@@ -52,7 +54,8 @@
   <li><strong>ID de jogador anônimo</strong>, gerado pelo Unity Authentication ao instalar/entrar no jogo;</li>
   <li><strong>Login opcional com Google Play Games</strong>: recebemos seu ID de jogador Google, apelido e avatar públicos do perfil Play Games;</li>
   <li><strong>Login ou vinculação opcionais com Facebook</strong>: o SDK solicita acesso ao perfil público e ao e-mail, quando disponível e autorizado por você. O token de acesso é enviado ao Unity Authentication para autenticar ou vincular sua conta;</li>
-  <li><strong>Apelido (nickname)</strong> escolhido por você no jogo.</li>
+  <li><strong>Apelido (nickname)</strong> escolhido por você no jogo;</li>
+  <li><strong>Faixa etária declarada</strong> na verificação de idade do primeiro acesso: o jogo pede a data de nascimento apenas para calcular a faixa (menos de 13, 13 a 17 ou 18 anos ou mais) e grava no Cloud Save somente essa faixa e a versão do texto do aviso exibido. A data de nascimento <strong>nunca</strong> é armazenada.</li>
 </ul>
 <h3>2.2 Dados de jogo</h3>
 <ul>
@@ -61,31 +64,43 @@
   <li>Interações sociais: lista de amigos, bloqueios/silenciamentos, elogios, votos de MVP e reputação;</li>
   <li>Denúncias de jogadores e registros de moderação.</li>
 </ul>
-<h3>2.3 Comunicações</h3>
+<h3>2.3 Perfil público e rankings</h3>
 <ul>
-  <li><strong>Chat de texto</strong> das partidas: processado e armazenado temporariamente para o funcionamento do jogo e para moderação (filtro de linguagem e análise de denúncias);</li>
+  <li>Seu <strong>apelido</strong>, seu <strong>nível de Honra</strong> e suas <strong>estatísticas</strong> ficam visíveis a outros jogadores no seu perfil público;</li>
+  <li>Seu <strong>histórico de partidas</strong> só aparece para outros jogadores se você permitir essa exibição no jogo;</li>
+  <li>Os <strong>rankings</strong> (Unity Gaming Services Leaderboards) mostram a outros jogadores o seu apelido e a sua pontuação.</li>
+</ul>
+<h3>2.4 Comunicações</h3>
+<ul>
+  <li><strong>Chat de texto</strong> das partidas: processado e armazenado temporariamente para o funcionamento do jogo e para moderação (filtro de linguagem e análise de denúncias), inclusive por meio do Unity Moderation;</li>
   <li>Os canais Vivox usados pelo jogo estão configurados para <strong>chat de texto</strong>; o jogo não oferece transmissão de voz nesses canais.</li>
 </ul>
-<h3>2.4 Compras</h3>
+<h3>2.5 Compras</h3>
 <ul>
   <li>Compras no app são processadas pela <strong>Google Play Billing</strong>. Recebemos apenas o recibo/token da transação para validar e creditar a compra — <strong>nunca</strong> os dados do seu cartão.</li>
 </ul>
-<h3>2.5 Publicidade</h3>
+<h3>2.6 Publicidade</h3>
 <ul>
-  <li>Anúncios recompensados (opcionais) são exibidos via <strong>Unity LevelPlay (ironSource)</strong> e redes parceiras de mediação. Conforme a documentação desses SDKs, eles podem coletar e compartilhar <strong>localização aproximada</strong> (inferida da conexão), interações com anúncios e identificadores do dispositivo, além de coletar diagnósticos, para análise, segurança e publicidade. Na versão 0.4.58, o SDK é inicializado ao entrar no jogo, antes de o jogador assistir a um anúncio.</li>
+  <li>Anúncios recompensados (opcionais) são exibidos via <strong>Unity LevelPlay (ironSource)</strong> e redes parceiras de mediação. Conforme a documentação desses SDKs, eles podem coletar e compartilhar <strong>localização aproximada</strong> (inferida da conexão), interações com anúncios e identificadores do dispositivo, além de coletar diagnósticos, para análise, segurança e publicidade. O SDK de anúncios é inicializado quando o jogador entra no jogo, antes de ele assistir a um anúncio. Para jogadores de 13 a 17 anos, ou enquanto a faixa etária não for conhecida, aplicam-se as restrições descritas na seção 7.</li>
   <li>O SDK do Facebook está configurado para registrar eventos do aplicativo automaticamente e permitir a coleta do identificador de publicidade, conforme as configurações e permissões do dispositivo.</li>
 </ul>
-<h3>2.6 Dados técnicos e diagnóstico</h3>
+<h3>2.7 Dados técnicos e diagnóstico</h3>
 <ul>
   <li>Relatórios de erro e desempenho via <strong>Sentry</strong> (modelo do aparelho, versão do sistema, rastreamento do erro);</li>
   <li>Eventos de uso e de partidas via <strong>Unity Analytics</strong>, conforme a opção de consentimento de análise disponível no jogo;</li>
   <li>Dados operacionais dos serviços online da Unity (endereço IP para conexão, versão do app, configuração remota).</li>
+</ul>
+<h3>2.8 Notificações locais</h3>
+<ul>
+  <li>O jogo pode exibir <strong>lembretes</strong> da sua ofensiva de login e lembretes para voltar a jogar. Essas notificações são agendadas e geradas <strong>no próprio aparelho</strong>, dependem da permissão de notificações do Android e podem ser desativadas a qualquer momento nas configurações do sistema. O jogo não usa notificações push enviadas por servidor.</li>
 </ul>
 
 <h2>3. Para que usamos os dados</h2>
 <ul>
   <li>Operar o jogo online: criar salas, sincronizar partidas, salvar progresso;</li>
   <li>Manter a comunidade segura: moderação de chat, denúncias e aplicação das regras;</li>
+  <li>Exibir seu perfil público e os rankings a outros jogadores;</li>
+  <li>Aplicar as regras de idade e enviar os lembretes locais que você permitir;</li>
   <li>Processar e validar compras e recompensas;</li>
   <li>Exibir anúncios recompensados quando você optar por assisti-los;</li>
   <li>Corrigir erros e melhorar a estabilidade do jogo;</li>
@@ -98,6 +113,8 @@
 <table>
   <tr><th>Serviço</th><th>Finalidade</th><th>Política</th></tr>
   <tr><td>Unity Gaming Services (Authentication, Lobby, Cloud Save, Cloud Code, Economy, Remote Config, Vivox, Analytics)</td><td>Conta, partidas online, progresso, chat de texto e análise de uso</td><td><a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity Gaming Services Leaderboards</td><td>Rankings (apelido e pontuação)</td><td><a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a></td></tr>
+  <tr><td>Unity Moderation</td><td>Moderação de conteúdo e denúncias</td><td><a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a></td></tr>
   <tr><td>Unity LevelPlay / ironSource e redes de mediação</td><td>Anúncios recompensados</td><td><a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a></td></tr>
   <tr><td>Google (Play Games Services, Play Billing)</td><td>Login opcional e compras</td><td><a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></td></tr>
   <tr><td>Meta (Facebook Login e SDK do Facebook)</td><td>Login opcional e eventos do aplicativo</td><td><a href="https://www.facebook.com/privacy/policy/" rel="noopener">facebook.com/privacy/policy</a></td></tr>
@@ -116,25 +133,40 @@
 <h2>6. Seus direitos (LGPD)</h2>
 <p>Você pode solicitar: confirmação de tratamento, acesso, correção, anonimização, portabilidade e <strong>exclusão</strong> dos seus dados, além de informações sobre compartilhamento e revogação de consentimento.</p>
 <ul>
-  <li><strong>Dentro do jogo:</strong> Configurações → LGPD → Solicitar exclusão da conta (ou solicitar acesso aos dados);</li>
+  <li><strong>Exportar seus dados, dentro do jogo:</strong> Configurações → LGPD → <strong>Baixar meus dados</strong>. O jogo gera um arquivo com os seus dados e você escolhe onde salvá-lo no aparelho (uma exportação a cada 24 horas);</li>
+  <li><strong>Excluir a conta, dentro do jogo:</strong> Configurações → LGPD → Solicitar exclusão da conta;</li>
   <li><strong>Por e-mail:</strong> <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a>.</li>
 </ul>
 <p>Responderemos no menor prazo possível, dentro dos prazos da LGPD.</p>
 <p>Veja as <a href="/conduta/account-deletion">instruções para solicitar a exclusão da conta e dos dados associados</a>, inclusive sem acesso ao jogo. O botão dentro do jogo registra o pedido e não conclui a exclusão imediatamente.</p>
 
 <h2>7. Crianças e adolescentes</h2>
-<p>Conduta não é direcionado a crianças. O jogo segue a classificação indicativa exibida na loja e envolve chat com outros jogadores. Se você acredita que uma criança nos forneceu dados pessoais sem o consentimento do responsável, entre em contato para que possamos excluí-los.</p>
+<p>Conduta não é direcionado a crianças. O jogo segue a classificação indicativa exibida na loja e envolve chat com outros jogadores. No primeiro acesso, uma verificação de idade define a faixa etária do jogador (veja a seção 2.1):</p>
+<ul>
+  <li><strong>Menos de 13 anos:</strong> não é possível jogar. Nenhum dado além da faixa é coletado, e o aparelho guarda essa resposta para que a verificação não seja refeita com outra data;</li>
+  <li><strong>13 a 17 anos:</strong> o jogador joga normalmente, mas recebe apenas anúncios não personalizados e o jogo não envia eventos de marketing (eventos do aplicativo pelo SDK do Facebook), mesmo que o consentimento de marketing esteja ativo;</li>
+  <li><strong>Faixa ainda não informada:</strong> o jogo não exibe anúncios nem envia eventos de marketing até a verificação ser respondida.</li>
+</ul>
+<p>Se você acredita que uma criança nos forneceu dados pessoais sem o consentimento do responsável, entre em contato para que possamos excluí-los.</p>
 
 <h2>8. Segurança</h2>
 <p>Os dados trafegam criptografados (HTTPS/TLS) e ficam armazenados na infraestrutura dos provedores listados acima. A lógica sensível do jogo (economia, compras, recompensas) é validada nos nossos servidores, não no aparelho.</p>
 
 <h2>9. Alterações desta política</h2>
-<p>Podemos atualizar esta política para refletir mudanças no jogo ou na legislação. A versão vigente estará sempre nesta página, com a data de atualização no topo.</p>
+<p>Podemos atualizar esta política para refletir mudanças no jogo ou na legislação. A versão vigente estará sempre nesta página, com o identificador da versão e a data de atualização no topo.</p>
+
+<h2>10. Histórico de versões</h2>
+<ul>
+  <li><strong>Versão 2026-12</strong> (6 de dezembro de 2026): faixa etária do aviso de idade, perfil público e rankings (Leaderboards), Unity Moderation, notificações locais, exportação de dados dentro do jogo e remoção de referências a versões do app;</li>
+  <li><strong>Versão 2026-10</strong> (11 de outubro de 2026): versão anterior.</li>
+</ul>
+<p>Esta política se aplica junto com os <a href="/conduta/terms">Termos de Uso do Conduta</a>.</p>
 
 <!-- ================= ENGLISH ================= -->
 <div class="lang-divider" id="english">
 <h1>Privacy Policy — Conduta</h1>
-<p class="sub">OwnerSheep Studio · App: <strong>Conduta</strong> (<code>com.ownersheep.conduta</code>) · Last updated: <strong>October 11, 2026</strong></p>
+<p class="sub">OwnerSheep Studio · App: <strong>Conduta</strong> (<code>com.ownersheep.conduta</code>) · <strong>Version 2026-12</strong> · Last updated: <strong>December 6, 2026</strong></p>
+<p class="sub">See also: <a href="/conduta/terms#english">Terms of Use</a> · <a href="/conduta/account-deletion#english">Account deletion</a></p>
 
 <div class="card">
 <p><strong>Summary:</strong> Conduta is a multiplayer social deduction game. We process account and profile data, game progress and activity, text chat messages, purchases, advertising data and technical diagnostics to provide and improve the game. We do not sell your personal data.</p>
@@ -142,42 +174,53 @@
 
 <h2>1. Who we are (Controller)</h2>
 <p>OwnerSheep Studio, an independent Brazilian game studio, is the data controller for the processing described here, under the Brazilian General Data Protection Law (LGPD) and applicable privacy laws.</p>
-<p>Privacy contact: <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a></p>
+<p>Identification: OWNERSHEEP GAME ESTUDIO LTDA (trade name OwnerSheep Studio), CNPJ 59.460.433/0001-72, Av. Paulista, 1106, room 01, 16th floor, Bela Vista, São Paulo/SP, Brazil, ZIP 01310-914.</p>
+<p>Data protection officer (encarregado/DPO): Nikolas Raposo Martins Vieira (partner). Privacy contact: <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a></p>
 
 <h2>2. Data we collect</h2>
 <ul>
-  <li><strong>Account:</strong> an anonymous player ID (Unity Authentication); optional Google Play Games sign-in (public player ID, nickname, avatar); optional Facebook sign-in or account linking (the SDK requests access to your public profile and email, when available and authorized; the access token is sent to Unity Authentication); the nickname you choose;</li>
+  <li><strong>Account:</strong> an anonymous player ID (Unity Authentication); optional Google Play Games sign-in (public player ID, nickname, avatar); optional Facebook sign-in or account linking (the SDK requests access to your public profile and email, when available and authorized; the access token is sent to Unity Authentication); the nickname you choose; the <strong>age band</strong> declared at the age check on first launch: the game asks for the date of birth only to compute the band (under 13, 13 to 17, or 18+) and stores in Cloud Save only that band and the version of the notice text shown. The date of birth is <strong>never</strong> stored;</li>
   <li><strong>Game data:</strong> progress, account level, match history and stats; virtual currencies, items and rewards (Unity Economy / Cloud Save); social features — friends list, blocks/mutes, praises, MVP votes and reputation; player reports and moderation records;</li>
-  <li><strong>Communications:</strong> in-match text chat via Unity Vivox (processed and temporarily stored for gameplay and moderation). The game's Vivox channels are configured for text only and do not transmit voice;</li>
+  <li><strong>Public profile and rankings:</strong> your nickname, Honor level and stats are visible to other players on your public profile; your match history is shown to other players only if you allow it in the game; rankings (Unity Gaming Services Leaderboards) show other players your nickname and score;</li>
+  <li><strong>Communications:</strong> in-match text chat via Unity Vivox (processed and temporarily stored for gameplay and moderation, including through Unity Moderation). The game's Vivox channels are configured for text only and do not transmit voice;</li>
   <li><strong>Purchases:</strong> handled by Google Play Billing; we only receive the purchase receipt/token to validate and credit it — never your card details;</li>
-  <li><strong>Advertising:</strong> optional rewarded ads via Unity LevelPlay (ironSource) and its mediation partners. According to the SDK documentation, they may collect and share approximate location (inferred from the connection), ad interactions and device identifiers, and collect diagnostics for analytics, security and advertising. In version 0.4.58, the SDK initializes when the player enters the game, before the player watches an ad. The Facebook SDK is configured to log app events automatically and allow advertising ID collection, subject to device settings and permissions;</li>
-  <li><strong>Usage and diagnostics:</strong> game and match events via Unity Analytics, according to the analytics consent setting in the game; crash and performance reports via Sentry (device model, OS version, stack traces); operational data of Unity's online services (IP address for connectivity, app version, remote configuration).</li>
+  <li><strong>Advertising:</strong> optional rewarded ads via Unity LevelPlay (ironSource) and its mediation partners. According to the SDK documentation, they may collect and share approximate location (inferred from the connection), ad interactions and device identifiers, and collect diagnostics for analytics, security and advertising. The ads SDK initializes when the player enters the game, before the player watches an ad. For players aged 13 to 17, or while the age band is unknown, the restrictions in section 7 apply. The Facebook SDK is configured to log app events automatically and allow advertising ID collection, subject to device settings and permissions;</li>
+  <li><strong>Usage and diagnostics:</strong> game and match events via Unity Analytics, according to the analytics consent setting in the game; crash and performance reports via Sentry (device model, OS version, stack traces); operational data of Unity's online services (IP address for connectivity, app version, remote configuration);</li>
+  <li><strong>Local notifications:</strong> the game may show login streak reminders and come-back reminders. They are scheduled and generated <strong>on the device itself</strong>, depend on Android's notification permission and can be turned off at any time in the system settings. The game does not use server-sent push notifications.</li>
 </ul>
 
 <h2>3. Why we use it</h2>
-<p>To run online matches, save progress, keep the community safe (chat moderation and reports), process purchases and rewards, show rewarded ads when you choose to watch them, analyze and improve the game according to applicable privacy preferences, fix bugs, and comply with legal obligations.</p>
+<p>To run online matches, save progress, keep the community safe (chat moderation and reports), show your public profile and the rankings to other players, apply the age rules and send the local reminders you allow, process purchases and rewards, show rewarded ads when you choose to watch them, analyze and improve the game according to applicable privacy preferences, fix bugs, and comply with legal obligations.</p>
 
 <h2>4. Who we share it with</h2>
-<p>Only with providers involved in running the game: Unity Technologies (Unity Gaming Services including Vivox and Analytics, and LevelPlay/ironSource — <a href="https://unity.com/legal/privacy-policy" rel="noopener">privacy policy</a>), Google (Play Games Services, Play Billing — <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>), Meta (Facebook Login and Facebook SDK — <a href="https://www.facebook.com/privacy/policy/" rel="noopener">privacy policy</a>) and Sentry (<a href="https://sentry.io/privacy/" rel="noopener">privacy policy</a>). We <strong>do not sell</strong> personal data. Some providers process data outside Brazil, under the safeguards provided by law.</p>
+<p>Only with providers involved in running the game: Unity Technologies (Unity Gaming Services including Vivox, Analytics, Leaderboards for rankings and Unity Moderation for content moderation and reports, and LevelPlay/ironSource — <a href="https://unity.com/legal/privacy-policy" rel="noopener">privacy policy</a>), Google (Play Games Services, Play Billing — <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>), Meta (Facebook Login and Facebook SDK — <a href="https://www.facebook.com/privacy/policy/" rel="noopener">privacy policy</a>) and Sentry (<a href="https://sentry.io/privacy/" rel="noopener">privacy policy</a>). We <strong>do not sell</strong> personal data. Some providers process data outside Brazil, under the safeguards provided by law.</p>
 
 <h2>5. Retention</h2>
 <p>Account and progress data are kept while your account exists; text chat only as needed for gameplay and moderation; moderation records as needed for community safety and legal obligations; diagnostics per the provider's retention.</p>
 
 <h2>6. Your rights</h2>
-<p>You may request access, correction, portability, anonymization and <strong>deletion</strong> of your data, and withdraw consent. Use the in-game option (Settings → LGPD → Request account deletion or Request data access) or email <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a>. See the <a href="/conduta/account-deletion">account deletion instructions</a>, including the option to request deletion without access to the game. The in-game button records a request; it does not complete deletion immediately.</p>
+<p>You may request access, correction, portability, anonymization and <strong>deletion</strong> of your data, and withdraw consent. To export your data, use <strong>Settings → LGPD → Download my data</strong> in the game: it generates a file with your data and you choose where to save it on the device (one export every 24 hours). To delete your account, use Settings → LGPD → Request account deletion in the game, or email <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a>. See the <a href="/conduta/account-deletion">account deletion instructions</a>, including the option to request deletion without access to the game. The in-game button records a request; it does not complete deletion immediately.</p>
 
 <h2>7. Children</h2>
-<p>Conduta is not directed at children. The game follows the age rating shown on the store listing and includes chat with other players. If you believe a child provided us personal data without parental consent, contact us and we will delete it.</p>
+<p>Conduta is not directed at children. The game follows the age rating shown on the store listing and includes chat with other players. On first launch, an age check sets the player's age band (see section 2): players <strong>under 13</strong> cannot play, no data beyond the band is collected and the device remembers the answer so the check cannot be retaken with another date; players <strong>aged 13 to 17</strong> play normally but get only non-personalized ads and no marketing events (Facebook SDK app events), even if marketing consent is on; while the band is <strong>unknown</strong>, the game shows no ads and sends no marketing events. If you believe a child provided us personal data without parental consent, contact us and we will delete it.</p>
 
 <h2>8. Security</h2>
 <p>Data is encrypted in transit (HTTPS/TLS) and stored on the infrastructure of the providers listed above. Sensitive game logic (economy, purchases, rewards) is validated on our servers, not on the device.</p>
 
 <h2>9. Changes</h2>
-<p>We may update this policy as the game or the law changes. The current version will always be available at this page, with the update date at the top.</p>
+<p>We may update this policy as the game or the law changes. The current version will always be available at this page, with the version identifier and update date at the top.</p>
+
+<h2>10. Version history</h2>
+<ul>
+  <li><strong>Version 2026-12</strong> (December 6, 2026): age band from the age check, public profile and rankings (Leaderboards), Unity Moderation, local notifications, in-game data export, and removal of references to app versions;</li>
+  <li><strong>Version 2026-10</strong> (October 11, 2026): previous version.</li>
+</ul>
+<p>This policy applies together with the <a href="/conduta/terms#english">Conduta Terms of Use</a>.</p>
 </div>
 
 <footer>
   <p>OwnerSheep Studio — <a href="https://ownersheep.com.br">ownersheep.com.br</a> · <a href="mailto:owner.sheep.studio@gmail.com">owner.sheep.studio@gmail.com</a></p>
+  <p><a href="/conduta/terms">Termos de Uso / Terms of Use</a> · <a href="/conduta/policy">Política de Privacidade / Privacy Policy</a> · <a href="/conduta/account-deletion">Exclusão de conta / Account deletion</a></p>
 </footer>
 
 </div>

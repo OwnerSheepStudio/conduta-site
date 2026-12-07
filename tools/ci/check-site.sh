@@ -10,6 +10,7 @@ required=(
   site/es/index.html
   site/conduta/policy.html
   site/conduta/account-deletion.html
+  site/conduta/terms.html
   site/ds-v2.css
 )
 fail=0
