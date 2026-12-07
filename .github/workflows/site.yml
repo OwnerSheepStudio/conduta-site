@@ -1,0 +1,76 @@
+# Publicação rastreável do site (conduta-site#1).
+# - PR e push no master: gate de rotas/referências + `wrangler deploy --dry-run`.
+# - Deploy de produção: SÓ manual (workflow_dispatch) a partir do master, com
+#   confirmação digitada; a versão publicada leva o SHA do commit na mensagem,
+#   e o ID da versão fica no resumo do run.
+# - Rollback: manual, para um version-id conhecido (lista em `wrangler versions list`).
+# Credencial: secret CLOUDFLARE_API_TOKEN (permissão "Workers Scripts:Edit" na
+# conta do Conduta). Nenhuma credencial fica no código.
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "deploy (publica o master) ou rollback (volta para version_id)"
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+      version_id:
+        description: "Só para rollback: ID da versão de destino"
+        required: false
+      confirm:
+        description: "Digite PUBLICAR-PRODUCAO para confirmar"
+        required: true
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rotas e referências locais
+        run: bash tools/ci/check-site.sh
+      - name: Wrangler dry-run (não publica)
+        run: npx --yes wrangler@4 deploy --dry-run
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Confirmação e branch
+        run: |
+          if [ "${{ inputs.confirm }}" != "PUBLICAR-PRODUCAO" ]; then echo "Confirmação ausente."; exit 1; fi
+          if [ "${{ github.ref }}" != "refs/heads/master" ]; then echo "Produção só a partir do master."; exit 1; fi
+      - uses: actions/checkout@v4
+      - name: Deploy
+        if: inputs.action == 'deploy'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx --yes wrangler@4 deploy --message "commit ${GITHUB_SHA} run ${GITHUB_RUN_ID}" | tee deploy.log
+          echo "### Deploy do site" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
+          grep -i "version id" deploy.log >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Rollback
+        if: inputs.action == 'rollback'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "${{ inputs.version_id }}" ]; then echo "Informe version_id."; exit 1; fi
+          npx --yes wrangler@4 rollback "${{ inputs.version_id }}" --message "rollback run ${GITHUB_RUN_ID}" --yes
+          echo "### Rollback do site para \`${{ inputs.version_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Conferir rotas no ar
+        run: |
+          for p in / /en/ /es/ /conduta/policy /conduta/account-deletion; do
+            code=$(curl -s -o /dev/null -L -w "%{http_code}" "https://ownersheep.com.br$p")
+            echo "$p -> $code"; [ "$code" = "200" ] || exit 1
+          done

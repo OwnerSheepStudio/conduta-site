@@ -1,0 +1,19 @@
+# Publicação do site (conduta-site#1)
+
+- **Domínio:** `ownersheep.com.br` (e `www`), ligado ao Worker `conduta-site` pelo painel da Cloudflare (o `wrangler.jsonc` não declara rotas).
+- **Fonte:** `site/` no `master` deste repositório. Em 06/12/2026 os 52 arquivos de `site/` foram comparados byte a byte com o que está no ar: idênticos, incluindo `/`, `/en/`, `/es/`, `/conduta/policy` e `/conduta/account-deletion`.
+- **Runtime:** Cloudflare Workers, só assets estáticos; `wrangler@4` via `npx` (sem build nem lockfile: não há dependências).
+- **Responsável pela publicação:** Nikolas (aprovação explícita antes de cada deploy de produção).
+- **Legado:** `conduta.html`, `privacy.html`, `terms.html`, `public/` e `vercel.json` na raiz são da landing antiga (Vercel) e **não** são publicados. Não usar como fonte.
+
+## Fluxo
+
+1. PR: o workflow `site` roda `tools/ci/check-site.sh` (rotas obrigatórias e referências locais) e `wrangler deploy --dry-run`.
+2. Merge no `master`: roda o mesmo check.
+3. Produção: **Actions → site → Run workflow** no `master`, `action=deploy`, `confirm=PUBLICAR-PRODUCAO`. A versão leva `commit <sha> run <id>` na mensagem e o ID da versão fica no resumo do run; o job confere as cinco rotas no ar.
+4. Rollback: `wrangler versions list` (ou o histórico de runs) dá o ID da versão anterior; rode o workflow com `action=rollback` e `version_id=<id>`.
+
+## Configuração pendente (uma vez)
+
+- Criar o secret `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit na conta do Conduta) e o environment `production` no GitHub, de preferência com aprovação obrigatória.
+- Ensaiar uma vez: deploy do `master` atual (sem mudança de conteúdo) e rollback para a versão anterior, anotando os IDs aqui.
