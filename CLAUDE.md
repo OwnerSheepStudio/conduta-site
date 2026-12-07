@@ -4,7 +4,7 @@ Guia para agentes que trabalham neste repositório.
 
 ## Projeto
 
-Site estático do **Conduta** (OwnerSheep Studio), publicado em **ownersheep.com.br** (pt-BR na raiz, `/en/` e `/es/`). Página principal com história, regras, condutas, times, habilidades, fichas, roadmap e chamadas para a Play Store e o Discord. A política de privacidade (`/conduta/policy`) e a exclusão de conta (`/conduta/account-deletion`) são exigidas pela Google Play: **nunca remover**. Nenhuma das duas tem link nas páginas de idioma.
+Site estático do **Conduta** (OwnerSheep Studio), publicado em **ownersheep.com.br** (pt-BR na raiz, `/en/` e `/es/`). Página principal com história, regras, condutas, times, habilidades, fichas, roadmap e chamadas para a Play Store e o Discord. A política de privacidade (`/conduta/policy`) e a exclusão de conta (`/conduta/account-deletion`) são exigidas pela Google Play: **nunca remover**. Os Termos de Uso ficam em `/conduta/terms`. As páginas de idioma têm links para Termos e Privacidade no rodapé; as três páginas legais se ligam entre si.
 
 ## Onde está o que vai ao ar
 
@@ -15,6 +15,7 @@ site/                      → raiz publicada em ownersheep.com.br
   es/index.html            → /es/
   conduta/policy.html      → /conduta/policy (política de privacidade)
   conduta/account-deletion.html → /conduta/account-deletion (exclusão de conta, exigida pela Google Play)
+  conduta/terms.html       → /conduta/terms (Termos de Uso)
   ds-v2.css                → camada do Design System v2 (todas as línguas)
   fonts/                   → fontes auto-hospedadas
   portraits/<funcao>.webp  → retratos das fichas = retratos atuais do jogo (Assets/_Project/Art/Sprites/Roles/<Role>.png)

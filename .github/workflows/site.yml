@@ -74,7 +74,7 @@ jobs:
           echo "### Rollback do site para \`$VERSION_ID\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Conferir rotas no ar
         run: |
-          for p in / /en/ /es/ /conduta/policy /conduta/account-deletion; do
+          for p in / /en/ /es/ /conduta/policy /conduta/account-deletion /conduta/terms; do
             code=$(curl -s -o /dev/null -L -w "%{http_code}" "https://ownersheep.com.br$p")
             echo "$p -> $code"; [ "$code" = "200" ] || exit 1
           done
