@@ -62,6 +62,18 @@ O domínio está ligado ao Worker no painel da Cloudflare; `wrangler.jsonc` não
 
 Para conferir localmente: `python -m http.server 8787 --directory site`.
 
+## Versão web do jogo (`/conduta/game/`)
+
+Fica em outro Worker, `conduta-game` (pasta `jogo/`), com rota própria. O deploy do site não mexe nela, e o do jogo não mexe no site. A build não entra no git.
+
+```bash
+python jogo/preparar.py <pasta da build web>   # gera jogo/dist, dividindo arquivos acima de 20 MiB
+cd jogo && npx wrangler@4 deploy --dry-run     # confere sem publicar
+npx wrangler@4 deploy --message "Conduta web <versão>"
+```
+
+Também é produção: só com autorização explícita do Nikolas no chat. Como gerar a build: `docs/web-build.md` no repositório do jogo. Detalhes em `docs/PUBLICACAO.md`.
+
 ## Regras de conversão
 
 - CTAs da Play Store e do Discord abrem com `target="_blank" rel="noopener noreferrer"`.

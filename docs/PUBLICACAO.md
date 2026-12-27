@@ -17,3 +17,16 @@
 
 - Criar o secret `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit na conta do Conduta) e o environment `production` no GitHub, de preferência com aprovação obrigatória.
 - Ensaiar uma vez: deploy do `master` atual (sem mudança de conteúdo) e rollback para a versão anterior, anotando os IDs aqui.
+
+## Versão web do jogo
+
+- **Endereço:** `ownersheep.com.br/conduta/game/` (e `www`), Worker `conduta-game`, configurado em `jogo/wrangler.jsonc`. A rota é mais específica que o domínio do `conduta-site` e ganha dele.
+- **Por que separado:** o deploy do site troca o conjunto inteiro de arquivos, e a build (~290 MB) não cabe no repositório.
+- **Limite de 25 MiB por arquivo:** `jogo/preparar.py` divide os maiores e `jogo/worker.js` devolve cada um inteiro no endereço original.
+- **Publicação:** manual, do computador que tem a build. O workflow `site` não publica o jogo.
+- **Fora de buscadores:** todas as respostas levam `X-Robots-Tag: noindex`.
+- **Rollback:** em `jogo/`, `npx wrangler@4 deployments list` e `npx wrangler@4 rollback <version-id>`. Para tirar do ar: `npx wrangler@4 delete` na mesma pasta.
+
+| Data | Versão do jogo | Servidor do jogo | Version ID |
+|---|---|---|---|
+| 27/12/2026 | 0.4.87 | `development` | `28de394d-31a0-4a29-8662-94b2a67786ac` |
