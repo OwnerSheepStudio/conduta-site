@@ -30,3 +30,4 @@
 | Data | Versão do jogo | Servidor do jogo | Version ID |
 |---|---|---|---|
 | 27/12/2026 | 0.4.87 | `development` | `28de394d-31a0-4a29-8662-94b2a67786ac` |
+| 27/12/2026 | 0.4.87 (data de nascimento no celular) | `development` | `b1320ec4-3c4a-400a-9d30-7b0d5166072d` |
