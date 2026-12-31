@@ -10,11 +10,10 @@
   "main": "worker.js",
   "workers_dev": false,
   "preview_urls": false,
+  // As rotas /conduta/game/* são do Worker conduta-game-gtm, que repassa a este (docs/PUBLICACAO.md).
   "routes": [
     { "pattern": "ownersheep.com.br/conduta/game", "zone_name": "ownersheep.com.br" },
-    { "pattern": "ownersheep.com.br/conduta/game/*", "zone_name": "ownersheep.com.br" },
-    { "pattern": "www.ownersheep.com.br/conduta/game", "zone_name": "ownersheep.com.br" },
-    { "pattern": "www.ownersheep.com.br/conduta/game/*", "zone_name": "ownersheep.com.br" }
+    { "pattern": "www.ownersheep.com.br/conduta/game", "zone_name": "ownersheep.com.br" }
   ],
   "assets": {
     "directory": "./dist", // gerado por preparar.py; fora do git
