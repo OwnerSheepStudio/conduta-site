@@ -1,3 +1,5 @@
 .vercel
 .wrangler/
 node_modules/
+jogo/dist/
+jogo/dist-meta/

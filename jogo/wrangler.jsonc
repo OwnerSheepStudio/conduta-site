@@ -1,0 +1,25 @@
+{
+  // Versão web do jogo em ownersheep.com.br/conduta/game/ (Worker separado do site).
+  // Separado de propósito: o deploy do site troca todos os arquivos dele e não pode
+  // derrubar o jogo, e os ~290 MB da build não entram neste repositório.
+  // A rota é mais específica que o domínio do conduta-site, então ganha dele.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "conduta-game",
+  "account_id": "1dfc4f77f3b3646c200891f41b97545c",
+  "compatibility_date": "2026-10-19",
+  "main": "worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  // As rotas /conduta/game/* são do Worker conduta-game-gtm, que repassa a este (docs/PUBLICACAO.md).
+  "routes": [
+    { "pattern": "ownersheep.com.br/conduta/game", "zone_name": "ownersheep.com.br" },
+    { "pattern": "www.ownersheep.com.br/conduta/game", "zone_name": "ownersheep.com.br" }
+  ],
+  "assets": {
+    "directory": "./dist", // gerado por preparar.py; fora do git
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  }
+}
