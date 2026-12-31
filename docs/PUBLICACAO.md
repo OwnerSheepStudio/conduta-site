@@ -34,3 +34,4 @@
 | 27/12/2026 | 0.4.87 (data de nascimento no celular) | `development` | `b1320ec4-3c4a-400a-9d30-7b0d5166072d` |
 | 28/12/2026 | 0.4.89 (código da `develop` `69ed3a1e`) | `production` | `cd08d775-21a3-4712-9a57-fe2c57285a6e` |
 | 31/12/2026 | 0.4.91 (código da `main` `852da7a5`, com `login.html`) | `production` | `14a36dff-dd62-4560-a036-34c2e2a5090a` |
+| 31/12/2026 | 0.4.92 (código da `main` `ce6bc115`) | `production` | `196edc2b-d63c-41dd-a1d5-d85b8cf09771` |
